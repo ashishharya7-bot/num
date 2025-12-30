@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zodiac Sign Reader</title>
+<style>
+body {
+  margin:0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#1d0b3a,#3f2b96);
+  color:white;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.container{
+  background: rgba(0,0,0,0.6);
+  padding:30px;
+  border-radius:16px;
+  width:400px;
+  text-align:center;
+}
+input, button{
+  padding:10px;
+  font-size:16px;
+  border-radius:8px;
+  border:none;
+  margin:5px 0;
+}
+button{
+  background-color:#f4c430;
+  cursor:pointer;
+}
+.zodiac-display img{
+  width:120px;
+  border-radius:10px;
+  margin:10px 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>✨ Find Your Zodiac Sign</h1>
+<p>Enter your date of birth:</p>
+<input type="date" id="dob">
+<br>
+<button onclick="showZodiac()">Show My Zodiac</button>
+
+<div class="zodiac-display" id="zodiacDisplay"></div>
+</div>
+
+<script>
+const zodiacSigns=[
+  {name:"Aries", start:"03-21", end:"04-19", image:"https://upload.wikimedia.org/wikipedia/commons/5/5a/Aries.svg",
+   description:"**Qualities:** Energetic, courageous, confident.\n**Flaws:** Impulsive, impatient, stubborn.\n**Do:** Take initiative, exercise leadership.\n**Don't:** Rush decisions, argue unnecessarily."},
+  {name:"Taurus", start:"04-20", end:"05-20", image:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Taurus.svg",
+   description:"**Qualities:** Reliable, patient, practical.\n**Flaws:** Stubborn, possessive, lazy.\n**Do:** Plan carefully, enjoy comforts.\n**Don't:** Resist change, overindulge."},
+  {name:"Gemini", start:"05-21", end:"06-20", image:"https://upload.wikimedia.org/wikipedia/commons/6/6f/Gemini.svg",
+   description:"**Qualities:** Adaptable, curious, communicative.\n**Flaws:** Inconsistent, nervous, superficial.\n**Do:** Explore ideas, socialize.\n**Don't:** Spread yourself too thin, overthink."},
+  {name:"Cancer", start:"06-21", end:"07-22", image:"https://upload.wikimedia.org/wikipedia/commons/6/66/Cancer.svg",
+   description:"**Qualities:** Caring, intuitive, loyal.\n**Flaws:** Moody, insecure, clingy.\n**Do:** Nurture relationships, trust intuition.\n**Don't:** Hold grudges, overreact emotionally."},
+  {name:"Leo", start:"07-23", end:"08-22", image:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Leo.svg",
+   description:"**Qualities:** Confident, generous, charismatic.\n**Flaws:** Arrogant, stubborn, attention-seeking.\n**Do:** Lead with heart, express creativity.\n**Don't:** Dominate others, be overly dramatic."},
+  {name:"Virgo", start:"08-23", end:"09-22", image:"https://upload.wikimedia.org/wikipedia/commons/8/8d/Virgo.svg",
+   description:"**Qualities:** Practical, analytical, hardworking.\n**Flaws:** Overcritical, shy, perfectionist.\n**Do:** Stay organized, help others.\n**Don't:** Overthink, worry excessively."},
+  {name:"Libra", start:"09-23", end:"10-22", image:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Libra.svg",
+   description:"**Qualities:** Diplomatic, charming, fair-minded.\n**Flaws:** Indecisive, avoids conflict, self-pity.\n**Do:** Seek balance, foster harmony.\n**Don't:** Be indecisive, people-please excessively."},
+  {name:"Scorpio", start:"10-23", end:"11-21", image:"https://upload.wikimedia.org/wikipedia/commons/2/2e/Scorpio.svg",
+   description:"**Qualities:** Passionate, resourceful, determined.\n**Flaws:** Jealous, secretive, obsessive.\n**Do:** Focus deeply, be brave.\n**Don't:** Hold grudges, manipulate."},
+  {name:"Sagittarius", start:"11-22", end:"12-21", image:"https://upload.wikimedia.org/wikipedia/commons/4/44/Sagittarius.svg",
+   description:"**Qualities:** Optimistic, adventurous, independent.\n**Flaws:** Impulsive, reckless, blunt.\n**Do:** Explore new horizons, stay positive.\n**Don't:** Rush decisions, commit lightly."},
+  {name:"Capricorn", start:"12-22", end:"01-19", image:"https://upload.wikimedia.org/wikipedia/commons/7/7b/Capricorn.svg",
+   description:"**Qualities:** Disciplined, responsible, ambitious.\n**Flaws:** Pessimistic, stubborn, workaholic.\n**Do:** Plan long-term, stay focused.\n**Don't:** Ignore emotions, overwork."},
+  {name:"Aquarius", start:"01-20", end:"02-18", image:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Aquarius.svg",
+   description:"**Qualities:** Innovative, independent, humanitarian.\n**Flaws:** Detached, unpredictable, aloof.\n**Do:** Think creatively, help others.\n**Don't:** Be emotionally distant, rebel unnecessarily."},
+  {name:"Pisces", start:"02-19", end:"03-20", image:"https://upload.wikimedia.org/wikipedia/commons/5/52/Pisces.svg",
+   description:"**Qualities:** Compassionate, artistic, intuitive.\n**Flaws:** Overly sensitive, escapist, indecisive.\n**Do:** Follow intuition, be kind.\n**Don't:** Avoid reality, over-sacrifice."}
+];
+
+function showZodiac(){
+  const dobInput=document.getElementById('dob').value;
+  if(!dobInput){alert("Please enter your date of birth"); return;}
+  const dob=new Date(dobInput);
+  const month=dob.getMonth()+1;
+  const day=dob.getDate();
+
+  let zodiac=null;
+  zodiacSigns.forEach(z=>{
+    const [startM,startD]=z.start.split('-').map(Number);
+    const [endM,endD]=z.end.split('-').map(Number);
+
+    if((month===startM && day>=startD) || (month===endM && day<=endD) || 
+       (startM>endM && ((month===startM && day>=startD)||(month===endM && day<=endD)))) {
+      zodiac=z;
+    }
+  });
+
+  if(zodiac){
+    document.getElementById('zodiacDisplay').innerHTML=`
+      <img src="${zodiac.image}" alt="${zodiac.name}">
+      <h2>${zodiac.name}</h2>
+      <p>${zodiac.description.replace(/\n/g,'<br>')}</p>
+    `;
+  } else {
+    document.getElementById('zodiacDisplay').innerHTML="Could not determine zodiac sign.";
+  }
+}
+</script>
+</body>
+</html>
